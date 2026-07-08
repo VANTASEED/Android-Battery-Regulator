@@ -1,0 +1,45 @@
+# .NET and MSBuild
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE and Editor Metadata
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+
+# NuGet Packages
+*.nupkg
+packages/
+project.lock.json
+project.assets.json
+
+# Windows System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# MAUI Build Packages & Artifacts
+AppPackages/
+BundleArtifacts/
+
+# Release Installer Outputs
+bin/Release/Installer/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+
+# Local Downloaded Dependencies
+platform-tools.zip
+platform-tools/

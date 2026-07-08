@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AndroidBatteryRegulator.MainPage"
+             Title="Battery Regulator"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#EAF3CE">
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="16" Padding="24,24,24,30">
+
+        <!-- Top Content Section -->
+        <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="16" Padding="0,0,0,8">
+                
+                <!-- Header Brand Section -->
+                <VerticalStackLayout Spacing="2" Margin="0,0,0,8">
+                    <Label Text="BATTERY REGULATOR"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#1E2313"
+                           CharacterSpacing="1.5" />
+                    <Label Text="Smart Android Power Management"
+                           FontSize="14"
+                           TextColor="#7A8563" />
+                    <Label Text="by VANTASEED"
+                           FontSize="11"
+                           TextColor="#7A8563"
+                           TextDecorations="Underline"
+                           Margin="0,2,0,0">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGithubTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </VerticalStackLayout>
+
+                <!-- Device Connection Status Card (Jastin Anna profile styled card) -->
+                <Border BackgroundColor="#F6FAEB"
+                        Padding="16,12"
+                        StrokeShape="RoundRectangle 20"
+                        Stroke="#E0EAB9"
+                        StrokeThickness="1">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" VerticalOptions="Center">
+                        <!-- Circular Icon/Badge -->
+                        <Border Grid.Column="0"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                StrokeShape="RoundRectangle 20"
+                                BackgroundColor="#1E2313"
+                                StrokeThickness="0"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+                            <Label Text="🔋" 
+                                   FontSize="18" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center" />
+                        </Border>
+                        
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                            <Label x:Name="DeviceLabel"
+                                   Text="Checking..."
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   TextColor="#1E2313" />
+                            <Label x:Name="AdbPathLabel"
+                                   Text="ADB Status"
+                                   FontSize="11"
+                                   TextColor="#7A8563" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Battery Level Card (Dark theme like Streak Days card) -->
+                <Border BackgroundColor="#1E2313"
+                        Padding="24"
+                        StrokeShape="RoundRectangle 24"
+                        StrokeThickness="0">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+                        <Label x:Name="StatusLabel"
+                               Grid.Row="0" Grid.Column="0"
+                               Text="Status: Checking..."
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#BEE65C" />
+                        
+                        <Label x:Name="BatteryLabel"
+                               Grid.Row="1" Grid.Column="0"
+                               Text="-- %"
+                               FontSize="64"
+                               FontAttributes="Bold"
+                               TextColor="#FFFFFF"
+                               Margin="0,-6,0,0" />
+
+                        <!-- Flame/Spark graphic styled container -->
+                        <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                                WidthRequest="70"
+                                HeightRequest="70"
+                                StrokeShape="RoundRectangle 35"
+                                BackgroundColor="#96C339"
+                                StrokeThickness="0"
+                                VerticalOptions="Center">
+                            <Label Text="⚡" 
+                                   FontSize="32" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Config Sliders Card -->
+                <Border BackgroundColor="#F6FAEB"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 24"
+                        Stroke="#E0EAB9"
+                        StrokeThickness="1">
+                    <VerticalStackLayout Spacing="16">
+                        <!-- Threshold Slider -->
+                        <VerticalStackLayout Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Stop Charging Target"
+                                       FontAttributes="Bold"
+                                       TextColor="#1E2313"
+                                       FontSize="14" />
+                                <Label x:Name="ThresholdValueLabel"
+                                       Grid.Column="1"
+                                       Text="Stop at: 80%"
+                                       FontAttributes="Bold"
+                                       TextColor="#96C339"
+                                       FontSize="14" />
+                            </Grid>
+                            <Slider x:Name="ThresholdSlider"
+                                    Minimum="20"
+                                    Maximum="100"
+                                    Value="80"
+                                    MinimumTrackColor="#96C339"
+                                    MaximumTrackColor="#E0EAB9"
+                                    ThumbColor="#1E2313"
+                                    ValueChanged="OnThresholdChanged" />
+                        </VerticalStackLayout>
+
+                        <!-- Resume Slider -->
+                        <VerticalStackLayout Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Resume Charging Target"
+                                       FontAttributes="Bold"
+                                       TextColor="#1E2313"
+                                       FontSize="14" />
+                                <Label x:Name="ResumeValueLabel"
+                                       Grid.Column="1"
+                                       Text="Resume at: 70%"
+                                       FontAttributes="Bold"
+                                       TextColor="#7A8563"
+                                       FontSize="14" />
+                            </Grid>
+                            <Slider x:Name="ResumeSlider"
+                                    Minimum="10"
+                                    Maximum="95"
+                                    Value="70"
+                                    MinimumTrackColor="#96C339"
+                                    MaximumTrackColor="#E0EAB9"
+                                    ThumbColor="#1E2313"
+                                    ValueChanged="OnResumeChanged" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Settings Options Card -->
+                <Border BackgroundColor="#F6FAEB"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 24"
+                        Stroke="#E0EAB9"
+                        StrokeThickness="1">
+                    <VerticalStackLayout Spacing="12">
+                        <!-- Poll Interval Entry -->
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Check Interval"
+                                       FontAttributes="Bold"
+                                       TextColor="#1E2313"
+                                       FontSize="14" />
+                                <Label Text="Frequency of checking status in seconds"
+                                       TextColor="#7A8563"
+                                       FontSize="11" />
+                            </VerticalStackLayout>
+                            
+                            <Border Grid.Column="1"
+                                    WidthRequest="80"
+                                    HeightRequest="40"
+                                    StrokeShape="RoundRectangle 10"
+                                    Stroke="#E0EAB9"
+                                    StrokeThickness="1"
+                                    BackgroundColor="#FFFFFF">
+                                <Entry x:Name="IntervalEntry"
+                                       Text="15"
+                                       Keyboard="Numeric"
+                                       HorizontalTextAlignment="Center"
+                                       TextColor="#1E2313"
+                                       FontAttributes="Bold"
+                                       FontSize="14" />
+                            </Border>
+                        </Grid>
+
+                        <BoxView HeightRequest="1" Color="#E0EAB9" Margin="0,4" />
+
+                        <!-- Startup Option -->
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Run at Windows Startup"
+                                       FontAttributes="Bold"
+                                       TextColor="#1E2313"
+                                       FontSize="14" />
+                                <Label Text="Launch regulator when computer starts"
+                                       TextColor="#7A8563"
+                                       FontSize="11" />
+                            </VerticalStackLayout>
+                            
+                            <CheckBox x:Name="AutoStartCheckBox"
+                                      Grid.Column="1"
+                                      Color="#96C339"
+                                      CheckedChanged="OnAutoStartChanged"
+                                      VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Control Action Buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button x:Name="ToggleButton"
+                            Grid.Column="0"
+                            Text="Start"
+                            Clicked="OnToggleClicked"
+                            BackgroundColor="#96C339"
+                            TextColor="#FFFFFF"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HeightRequest="48"
+                            CornerRadius="24" />
+                    
+                    <Button x:Name="RefreshButton"
+                            Grid.Column="1"
+                            Text="Refresh"
+                            Clicked="OnRefreshClicked"
+                            BackgroundColor="#FFFFFF"
+                            TextColor="#1E2313"
+                            BorderColor="#1E2313"
+                            BorderWidth="1"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HeightRequest="48"
+                            CornerRadius="24" />
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Activity Log Card (Stretches to fill the remaining space) -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="6">
+            <Label Text="Activity Log"
+                   TextColor="#7A8563"
+                   FontAttributes="Bold"
+                   FontSize="13" />
+            
+            <Border Grid.Row="1"
+                    BackgroundColor="#1E2313"
+                    Padding="12"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    VerticalOptions="Fill">
+                <ScrollView VerticalOptions="Fill">
+                    <Label x:Name="LogLabel"
+                           Text=""
+                           TextColor="#EAF3CE"
+                           FontSize="11"
+                           FontFamily="Consolas" />
+                </ScrollView>
+            </Border>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
+
