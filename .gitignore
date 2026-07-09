@@ -43,3 +43,6 @@ bin/Release/Installer/
 # Local Downloaded Dependencies
 platform-tools.zip
 platform-tools/
+
+# Local Installer Config
+setup.iss
