@@ -137,6 +137,28 @@ public partial class MainPage : ContentPage
         await RefreshBatteryAsync();
     }
 
+    private async void OnResetBatteryClicked(object? sender, EventArgs e)
+    {
+        var connected = await _adb.IsDeviceConnectedAsync();
+        if (!connected)
+        {
+            LogMessage("Error: Device is not connected.");
+            return;
+        }
+
+        var ok = await _adb.ResumeChargingAsync();
+        if (ok)
+        {
+            _isChargingBlocked = false;
+            LogMessage("Battery charging state reverted to normal (reset).");
+            await RefreshBatteryAsync();
+        }
+        else
+        {
+            LogMessage("Failed to reset battery charging state.");
+        }
+    }
+
     private void OnToggleClicked(object? sender, EventArgs e)
     {
         if (_timer is { IsRunning: true })

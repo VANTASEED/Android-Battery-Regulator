@@ -1,6 +1,6 @@
 [Setup]
 AppName=Battery Regulator
-AppVersion=1.0
+AppVersion=1.1
 DefaultDirName={commonpf}\Battery Regulator
 DefaultGroupName=Battery Regulator
 UninstallDisplayIcon={app}\AndroidBatteryRegulator.exe

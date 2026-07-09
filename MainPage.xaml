@@ -249,6 +249,23 @@
                             CornerRadius="24" />
                 </Grid>
 
+                <Button x:Name="ResetBatteryButton"
+                        Text="Restore Normal Charging"
+                        Clicked="OnResetBatteryClicked"
+                        BackgroundColor="#1E2313"
+                        TextColor="#EAF3CE"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        HeightRequest="48"
+                        CornerRadius="24" />
+
+                <Label Text="Tap the button above before unplugging your device to ensure normal charging behavior is restored."
+                       FontSize="11"
+                       TextColor="#7A8563"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap"
+                       Margin="12,2,12,0" />
+
             </VerticalStackLayout>
         </ScrollView>
 
